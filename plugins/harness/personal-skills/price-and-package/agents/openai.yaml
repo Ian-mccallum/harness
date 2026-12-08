@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pricing & Offers"
+  short_description: "Price and package offers using context and evidence"
+  default_prompt: "Use $price-and-package to review this offer, recommend a price and scope, and identify assumptions before I send it."

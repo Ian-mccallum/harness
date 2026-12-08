@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "project": "agents",
+  "capabilities": [
+    "shared execution"
+  ],
+  "checks": {
+    "base": {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ]
+    },
+    "adapters": {
+      "argv": [
+        "make",
+        "test-adapters"
+      ]
+    },
+    "integrity": {
+      "argv": [
+        "make",
+        "test-integrity"
+      ]
+    }
+  },
+  "always": [
+    "base"
+  ],
+  "scopes": [
+    {
+      "paths": [
+        "hooks/**"
+      ],
+      "require": [
+        "adapters"
+      ],
+      "approval": []
+    },
+    {
+      "paths": [
+        "policy/**"
+      ],
+      "require": [
+        "integrity"
+      ],
+      "approval": [
+        "owner"
+      ]
+    }
+  ]
+}

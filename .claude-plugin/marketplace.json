@@ -1,0 +1,12 @@
+{
+  "name": "ian-harness",
+  "description": "Ian's personal harness: guards, session context, loop contracts and Cave knowledge for every repo.",
+  "owner": { "name": "Ian McCallum" },
+  "plugins": [
+    {
+      "name": "harness",
+      "source": "./plugins/harness",
+      "description": "Guides and sensors for every repo: session card, uncommitted-work guard, loop contracts, compound learning, Cave MCP."
+    }
+  ]
+}

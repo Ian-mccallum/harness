@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "project": "automation",
+  "capabilities": [
+    "file conversion"
+  ],
+  "checks": {
+    "base": {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ]
+    },
+    "roundtrip": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "test_conversion"
+      ]
+    }
+  },
+  "always": [
+    "base"
+  ],
+  "scopes": [
+    {
+      "paths": [
+        "convert.py"
+      ],
+      "require": [
+        "roundtrip"
+      ],
+      "approval": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "project": "stateful",
+  "capabilities": [
+    "durable writes"
+  ],
+  "checks": {
+    "base": {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ]
+    },
+    "restore": {
+      "argv": [
+        "make",
+        "test-restore"
+      ]
+    },
+    "compatibility": {
+      "argv": [
+        "make",
+        "test-upgrade"
+      ]
+    }
+  },
+  "always": [
+    "base"
+  ],
+  "scopes": [
+    {
+      "paths": [
+        "db/**"
+      ],
+      "require": [
+        "restore"
+      ],
+      "approval": [
+        "data-owner"
+      ]
+    },
+    {
+      "paths": [
+        "db/migrations/**"
+      ],
+      "require": [
+        "compatibility"
+      ],
+      "approval": []
+    }
+  ]
+}

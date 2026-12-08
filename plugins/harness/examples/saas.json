@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "project": "saas",
+  "capabilities": [
+    "tenant access"
+  ],
+  "checks": {
+    "base": {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ]
+    },
+    "isolation": {
+      "argv": [
+        "make",
+        "test-isolation"
+      ]
+    }
+  },
+  "always": [
+    "base"
+  ],
+  "scopes": [
+    {
+      "paths": [
+        "api/auth/**"
+      ],
+      "require": [
+        "isolation"
+      ],
+      "approval": [
+        "security-owner"
+      ]
+    }
+  ]
+}

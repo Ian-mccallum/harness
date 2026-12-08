@@ -1,0 +1,9 @@
+{
+  "name": "harness",
+  "displayName": "Harness",
+  "version": "0.10.0",
+  "description": "Guides and sensors for every repo: session card, repo profile, init, uncommitted-work guard, loop contracts, compound learning, Cave MCP.",
+  "author": { "name": "Ian McCallum" },
+  "license": "MIT",
+  "keywords": ["harness-engineering", "loop-engineering", "guardrails", "mcp"]
+}

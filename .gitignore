@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# private, not for sharing
+*transcript*.txt
+reports/
+research-notes/
+research_notes/

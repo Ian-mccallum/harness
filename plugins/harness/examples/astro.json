@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "project": "astro",
+  "capabilities": [
+    "static site"
+  ],
+  "checks": {
+    "base": {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ]
+    },
+    "browser": {
+      "argv": [
+        "npm",
+        "run",
+        "test:flow"
+      ]
+    }
+  },
+  "always": [
+    "base"
+  ],
+  "scopes": [
+    {
+      "paths": [
+        "src/**"
+      ],
+      "require": [
+        "browser"
+      ],
+      "approval": []
+    }
+  ]
+}
